@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Task</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f4f6f8;
+    }
+    header {
+      background: #232f3e;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .container {
+      width: 50%;
+      margin: 50px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      color: #232f3e;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    input[type="text"] {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    label {
+      font-weight: bold;
+    }
+    button {
+      background: #ff9900;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #232f3e;
+    }
+    button:hover {
+      background: #f90;
+    }
+    a {
+      margin-top: 10px;
+      display: inline-block;
+      color: #232f3e;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>📝 Edit Task</header>
+
+  <div class="container">
+    <h2>Edit Task</h2>
+    <form method="post">
+      {% csrf_token %}
+      <label for="title">Task Title:</label>
+      <input type="text" name="title" value="{{ task.title }}" required>
+
+      <label>
+        <input type="checkbox" name="completed" {% if task.completed %}checked{% endif %}>
+        Completed
+      </label>
+
+      <button type="submit">Update Task</button>
+    </form>
+    <a href="{% url 'index' %}">← Back to Tasks</a>
+  </div>
+</body>
+</html>

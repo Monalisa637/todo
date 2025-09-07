@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📝 To-Do Manager</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f4f6f8;
+    }
+    header {
+      background: #232f3e;
+      color: #fff;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .container {
+      width: 60%;
+      margin: 30px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      color: #232f3e;
+    }
+    form {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      background: #ff9900;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #232f3e;
+    }
+    button:hover {
+      background: #f90;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #fafafa;
+      padding: 12px;
+      margin-bottom: 8px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #eee;
+    }
+    .actions a {
+      margin-left: 10px;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+    .edit {
+      background: #232f3e;
+      color: white;
+    }
+    .delete {
+      background: #e53935;
+      color: white;
+    }
+    .edit:hover { background: #1a242f; }
+    .delete:hover { background: #c62828; }
+
+    /* AI suggestions styling */
+    .suggestions {
+      margin-top: 20px;
+      padding: 15px;
+      background: #fff7e6;
+      border-left: 5px solid #ff9900;
+      border-radius: 6px;
+    }
+    .suggestions h5 {
+      margin-top: 0;
+    }
+    .list-group-item {
+      background: #fff3e0;
+      margin-bottom: 5px;
+      padding: 8px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>📝 To-Do Manager</header>
+
+  <div class="container">
+    <h2>Add New Task</h2>
+    <form method="post" action="">
+      {% csrf_token %}
+      <input type="text" name="title" placeholder="Enter task..." required>
+      <button type="submit">Add</button>
+    </form>
+
+    <form method="post" style="margin-bottom: 20px;">
+      {% csrf_token %}
+      <button type="submit" name="suggest">✨ Suggest Tasks</button>
+    </form>
+
+    {% if suggestions %}
+    <div class="suggestions">
+      <h5>AI Suggested Tasks:</h5>
+      <ul class="list-group">
+        {% for s in suggestions %}
+          <li class="list-group-item">{{ s }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <h2>Your Tasks</h2>
+    <ul>
+      {% for task in tasks %}
+        <li>
+          <span>{{ task.title }}</span>
+          <div class="actions">
+            <a href="{% url 'edit_task' task.id %}" class="edit">Edit</a>
+            <a href="{% url 'delete_task' task.id %}" class="delete">Delete</a>
+          </div>
+        </li>
+      {% empty %}
+        <li>No tasks yet. Add one above! 🎯</li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>
